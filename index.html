@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  <title>Рост в кайф</title>
+  <meta name="claude:search" content="Прототип мини-приложения Telegram для бота «Рост в кайф»: главная со следующим шагом, каталог бизнес-тестов с раскрывающимися описаниями, экран результата с картой 7 зон, планом на месяц и графикой лид-магнитов, раздел об авторе и диагностике. Светлый и тёмный режим, голубые акценты, шрифт Raleway, нижняя панель вкладок как в мобильном приложении.">  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preload" href="fonts/raleway-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/raleway-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="screen"></main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
+
+  <div class="sheet-wrap" id="sheet-wrap" aria-modal="true" role="dialog">
+    <div class="backdrop"></div>
+    <div class="sheet" id="sheet">
+      <div class="grab"></div>
+      <button class="x" id="sheet-x" aria-label="Закрыть">✕</button>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="modal"><div class="modal" id="modal-box"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
