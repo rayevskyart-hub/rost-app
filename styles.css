@@ -265,6 +265,8 @@ h1, h2, h3, p { margin: 0; }
 .f-bar .pct { opacity: .9; font-weight: 600; }
 .money { display: flex; gap: 10px; align-items: center; background: var(--red-soft); color: var(--text); border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 14px; }
 .money b { color: var(--red); }
+.money.ok { background: var(--green-soft); }
+.money.ok b { color: var(--green); }
 
 .gauge { margin-top: 18px; }
 .g-track { position: relative; height: 14px; border-radius: 8px; background: linear-gradient(90deg, var(--green-soft) 0%, var(--green-soft) var(--cap), var(--red-soft) var(--cap), var(--red-soft) 100%); }
@@ -377,3 +379,18 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- загрузка, уведомления, текстовые ссылки ---------- */
+.skel { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.skel i { display: block; height: 14px; border-radius: 7px; background: var(--card-2); }
+.skel i:nth-child(1) { width: 40%; } .skel i:nth-child(2) { width: 85%; } .skel i:nth-child(3) { width: 65%; }
+.skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent); animation: skel 1.3s infinite; }
+[data-theme="dark"] .skel::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent); }
+@keyframes skel { to { transform: translateX(100%); } }
+.notice { border: 1px solid var(--primary-soft); }
+.notice b { display: block; font-size: 16px; }
+.notice p { margin-top: 4px; }
+.linkish { display: block; width: 100%; margin-top: 12px; padding: 8px; background: none; border: 0; color: var(--primary-2);
+  font: inherit; font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; }
+[data-theme="dark"] .linkish { color: var(--primary); }
