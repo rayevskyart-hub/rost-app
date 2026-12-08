@@ -49,6 +49,14 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n) => Number(n).toLocaleString('ru-RU').replace(/ /g, ' ');
+  // деньги как в боте (калькулятор fmt_): 833, 2,5 тыс., 13 тыс., 1,5 млн
+  const money = (v) => {
+    const n = Math.round(Number(v) || 0);
+    if (n >= 1e6) return String(Math.round(n / 1e5) / 10).replace('.', ',') + ' млн';
+    if (n >= 1e4) return Math.round(n / 1000) + ' тыс.';
+    if (n >= 1000) return String(Math.round(n / 100) / 10).replace('.', ',') + ' тыс.';
+    return String(n);
+  };
 
   /* ---------- Telegram ---------- */
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) { /* вне Telegram */ } }
@@ -269,7 +277,7 @@
     }
     return `<div class="gauge" style="--now:${now}%;--cap:${cap}%">
       <div class="g-track"><div class="g-fill"></div><div class="g-cap"></div></div>
-      <div class="g-labels num"><span style="left:${lNow}%"><b>${fmt(c.cac)} ₽</b>платишь</span><span style="left:${lCap}%"><b>до ${fmt(c.cap)} ₽</b>можно</span></div>
+      <div class="g-labels num"><span style="left:${lNow}%"><b>${money(c.cac)} ₽</b>платишь</span><span style="left:${lCap}%"><b>до ${money(c.cap)} ₽</b>можно</span></div>
     </div>`;
   }
 
@@ -432,16 +440,16 @@
     }
     if (k === 'cena') {
       const c = D.cena;
-      const sub = c.chk ? `средний чек ${fmt(c.chk)} ₽` : 'сколько можно платить за клиента';
+      const sub = c.chk ? `средний чек ${money(c.chk)} ₽` : 'сколько можно платить за клиента';
       const v = {
-        UNDER: `Ты платишь за клиента <b>${fmt(c.cac)} ₽</b>, а можешь до <b>${fmt(c.cap)} ₽</b>. Похоже, <b>недовкладываешь в рекламу</b>: есть запас, чтобы брать больше клиентов.`,
-        OK: `Клиент стоит <b>${fmt(c.cac)} ₽</b> при потолке <b>${fmt(c.cap)} ₽</b>. <b>Реклама окупается</b>, запас есть.`,
-        OVER: `Ты переплачиваешь за клиента: он стоит <b>${fmt(c.cac)} ₽</b>, а безопасный потолок <b>${fmt(c.cap)} ₽</b>. Клиент ещё окупается, но запаса почти нет.`,
-        MINUS: `Каждый новый клиент в минус: он стоит <b>${fmt(c.cac)} ₽</b>, а приносит после прямых затрат около <b>${fmt(c.profit)} ₽</b>.`,
-        NOCAC: `Можно платить за клиента до <b>${fmt(c.cap)} ₽</b>. Сколько платишь сейчас, неизвестно: посчитай, и сравним.`,
+        UNDER: `Ты платишь за клиента <b>${money(c.cac)} ₽</b>, а можешь до <b>${money(c.cap)} ₽</b>. Похоже, <b>недовкладываешь в рекламу</b>: есть запас, чтобы брать больше клиентов.`,
+        OK: `Клиент стоит <b>${money(c.cac)} ₽</b> при потолке <b>${money(c.cap)} ₽</b>. <b>Реклама окупается</b>, запас есть.`,
+        OVER: `Ты переплачиваешь за клиента: он стоит <b>${money(c.cac)} ₽</b>, а безопасный потолок <b>${money(c.cap)} ₽</b>. Клиент ещё окупается, но запаса почти нет.`,
+        MINUS: `Каждый новый клиент в минус: он стоит <b>${money(c.cac)} ₽</b>, а приносит после прямых затрат около <b>${money(c.profit)} ₽</b>.`,
+        NOCAC: `Можно платить за клиента до <b>${money(c.cap)} ₽</b>. Сколько платишь сейчас, неизвестно: посчитай, и сравним.`,
         BLIND: 'Не хватило среднего чека или доли прибыли, чтобы посчитать потолок.',
       }[c.sc] || '';
-      const g = c.cac && c.cap ? gauge(c) : c.cap ? `<div class="money ok num">💰<span>Потолок цены клиента: <b>до ${fmt(c.cap)} ₽</b></span></div>` : '';
+      const g = c.cac && c.cap ? gauge(c) : c.cap ? `<div class="money ok num">💰<span>Потолок цены клиента: <b>до ${money(c.cap)} ₽</b></span></div>` : '';
       const extra = c.sc === 'NOCAC' || c.sc === 'BLIND' ? redo('Досчитать') : '';
       return `<div class="card mag" id="m-cena">${head(esc(sub))}${g}<p class="small" style="margin-top:6px">${v}</p>${extra}</div>`;
     }
